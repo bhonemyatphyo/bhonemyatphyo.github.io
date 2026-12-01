@@ -3993,6 +3993,30 @@
   .aw-two{display:grid;grid-template-columns:1fr 1fr;gap:.95rem}
   @media (max-width:560px){.aw-two{grid-template-columns:1fr}}
   .aw-hint{font-size:.82rem;color:var(--ink-3);margin:0;line-height:1.5}
+  .aw-upload{border:1px dashed var(--line);border-radius:12px;padding:.95rem;display:grid;gap:.7rem;background:var(--surface-2)}
+  .aw-upload-label{font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+  .aw-upload-main{display:flex;gap:.85rem;align-items:center}
+  .aw-upload-thumb{width:64px;height:64px;object-fit:cover;border-radius:9px;border:1px solid var(--line);background:var(--bg);flex:none}
+  .aw-upload-thumb[hidden]{display:none}
+  .aw-upload-info{font-size:.92rem;color:var(--ink-2);line-height:1.5;word-break:break-all}
+  .aw-upload-info strong{color:var(--ink)}
+  .aw-pick{display:flex;align-items:center;justify-content:center;min-height:50px;padding:.6rem 1.2rem;cursor:pointer;font-family:var(--sans);font-size:.97rem;font-weight:800;color:var(--navy-950);background:var(--gold);border-radius:11px;text-align:center}
+  .aw-pick:hover{background:var(--gold-soft)}
+  .aw-pick.is-busy{opacity:.6;pointer-events:none}
+  .aw-file-input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+  .aw-upload-status{font-size:.92rem;font-weight:600;margin:0;line-height:1.55}
+  .aw-upload-status[hidden]{display:none}
+  .aw-upload-status.ok{color:#a5e3ba}
+  .aw-upload-status.err{color:#ffb37e}
+  .aw-upload-status.info{color:var(--ink-2)}
+  .aw-upload-note{font-size:.9rem;font-weight:600;color:#ffb37e;margin:0;line-height:1.55}
+  .aw-split{border:1px solid var(--line);border-radius:12px;padding:.85rem .95rem;display:grid;gap:.6rem;background:var(--surface-2)}
+  .aw-split-row{font-size:.92rem;color:var(--ink-2);line-height:1.6;word-break:break-word}
+  .aw-split-row strong{display:block;font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:.15rem}
+  .aw-more{border:1px solid var(--line);border-radius:12px;padding:.1rem .95rem .95rem}
+  .aw-more summary{cursor:pointer;font-weight:700;font-size:.97rem;min-height:48px;display:flex;align-items:center;color:var(--ink)}
+  .aw-more .field{margin-top:.85rem}
+  .aw-edit .field textarea.short{min-height:64px}
   .aw-edit-btns{display:flex;flex-wrap:wrap;gap:.7rem}
   /* Sticky save bar */
   .admin-savebar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--surface);border-top:1px solid var(--line);padding:.8rem 1rem calc(.8rem + env(safe-area-inset-bottom))}
@@ -4097,6 +4121,7 @@
     var PIN_KEY = 'bmp_admin_pin';
     var TOKEN_KEY = 'bmp_gh_token';
     var GH_API = 'https://api.github.com/repos/bhonemyatphyo/bhonemyatphyo.github.io/contents/works.json';
+    var GH_CONTENTS = 'https://api.github.com/repos/bhonemyatphyo/bhonemyatphyo.github.io/contents/';
 
     /* ---------- storage (localStorage, in-memory fallback) ---------- */
     var store = (function () {
@@ -4424,6 +4449,158 @@
         .filter(function (s) { return s.length; })
         .map(function (html) { return { html: html }; });
     }
+    function isTagLine(line) {
+      var t = String(line || '').replace(/<br\s*\/?>/gi, ' ').trim();
+      if (!t || t.indexOf('#') === -1) return false;
+      return t.split(/\s+/).every(function (tok) { return tok.charAt(0) === '#'; });
+    }
+    // One paste box, split the way the site renders it: the first
+    // paragraph becomes the excerpt (shown on the card), everything
+    // after it becomes the rest of the full copy (revealed by Read
+    // more), and a trailing run of hashtag-only lines is lifted out
+    // as the hashtags line. Single line breaks inside a paragraph
+    // become <br /> — the same markup the existing copy uses.
+    function splitCopy(text) {
+      var raw = String(text || '').split(/\n\s*\n/).map(function (s) { return s.trim(); })
+        .filter(function (s) { return s.length; });
+      var tags = '';
+      if (raw.length) {
+        var lines = raw[raw.length - 1].split('\n');
+        var cut = lines.length;
+        while (cut > 0 && isTagLine(lines[cut - 1])) cut--;
+        if (cut < lines.length) {
+          tags = lines.slice(cut).join('\n');
+          if (cut === 0) raw.pop();
+          else raw[raw.length - 1] = lines.slice(0, cut).join('\n');
+        }
+      }
+      var paras = raw.map(function (p) { return { html: p.replace(/\n/g, '<br />') }; });
+      return { paras: paras, tags: tags };
+    }
+    /* ---------- image upload (GitHub Contents API) ---------- */
+    function cleanFileName(name, mime) {
+      var raw = String(name || '');
+      var ext = '';
+      var m = raw.match(/\.([a-z0-9]+)$/i);
+      if (m) { ext = m[1].toLowerCase(); raw = raw.slice(0, raw.length - m[0].length); }
+      if (!/^(jpg|jpeg|png|gif|webp)$/.test(ext)) {
+        ext = mime === 'image/png' ? 'png' : mime === 'image/webp' ? 'webp' : mime === 'image/gif' ? 'gif' : 'jpg';
+      }
+      var base = raw.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+      if (!base) base = 'image-' + Date.now().toString(36);
+      return base + '.' + ext;
+    }
+    function fileToB64(file) {
+      return new Promise(function (resolve, reject) {
+        var r = new FileReader();
+        r.onload = function () {
+          var s = String(r.result || '');
+          var i = s.indexOf(',');
+          resolve(i >= 0 ? s.slice(i + 1) : s);
+        };
+        r.onerror = function () { reject(new Error('The image file could not be read.')); };
+        r.readAsDataURL(file);
+      });
+    }
+    function imageDims(file) {
+      return new Promise(function (resolve, reject) {
+        var url = URL.createObjectURL(file);
+        var img = new Image();
+        img.onload = function () {
+          var d = { w: img.naturalWidth, h: img.naturalHeight };
+          URL.revokeObjectURL(url);
+          if (d.w > 0 && d.h > 0) resolve(d);
+          else reject(new Error('That file does not look like an image — pick a photo or poster image.'));
+        };
+        img.onerror = function () {
+          URL.revokeObjectURL(url);
+          reject(new Error('That file does not look like an image — pick a photo or poster image.'));
+        };
+        img.src = url;
+      });
+    }
+    // The GitHub Contents API only accepts modest file sizes, so a
+    // big phone photo is shrunk on a canvas first (longest edge
+    // 1600px, JPEG). The dimensions stored are the uploaded ones.
+    function downscaleImage(file, dims) {
+      var maxEdge = 1600;
+      var scale = Math.min(1, maxEdge / Math.max(dims.w, dims.h));
+      var w = Math.max(1, Math.round(dims.w * scale));
+      var h = Math.max(1, Math.round(dims.h * scale));
+      return new Promise(function (resolve) {
+        var url = URL.createObjectURL(file);
+        var img = new Image();
+        img.onload = function () {
+          try {
+            var c = document.createElement('canvas');
+            c.width = w;
+            c.height = h;
+            c.getContext('2d').drawImage(img, 0, 0, w, h);
+            URL.revokeObjectURL(url);
+            var dataUrl = c.toDataURL('image/jpeg', 0.87);
+            resolve({
+              fileName: cleanFileName(file.name, 'image/jpeg'),
+              b64: dataUrl.slice(dataUrl.indexOf(',') + 1),
+              width: w,
+              height: h,
+              previewUrl: dataUrl
+            });
+          } catch (e) { URL.revokeObjectURL(url); resolve(null); }
+        };
+        img.onerror = function () { URL.revokeObjectURL(url); resolve(null); };
+        img.src = url;
+      });
+    }
+    function prepareImage(file) {
+      return imageDims(file).then(function (dims) {
+        if (file.size <= 950 * 1024) {
+          return fileToB64(file).then(function (b64) {
+            return {
+              fileName: cleanFileName(file.name, file.type),
+              b64: b64,
+              width: dims.w,
+              height: dims.h,
+              previewUrl: URL.createObjectURL(file)
+            };
+          });
+        }
+        return downscaleImage(file, dims).then(function (ds) {
+          if (ds) return ds;
+          return fileToB64(file).then(function (b64) {
+            return {
+              fileName: cleanFileName(file.name, file.type),
+              b64: b64,
+              width: dims.w,
+              height: dims.h,
+              previewUrl: URL.createObjectURL(file)
+            };
+          });
+        });
+      });
+    }
+    function ghUploadImage(token, fileName, b64) {
+      var url = GH_CONTENTS + 'assets/' + encodeURIComponent(fileName);
+      return fetch(url + '?ref=main', { headers: ghHeaders(token) }).then(function (res) {
+        if (res.status === 404) return null; // not in the repo yet — it will be created
+        if (!res.ok) return ghError(res);
+        return res.json().then(function (j) { return j.sha || null; });
+      }).then(function (sha) {
+        var body = {
+          message: 'Upload work image from the site admin panel',
+          content: b64,
+          branch: 'main'
+        };
+        if (sha) body.sha = sha;
+        return fetch(url, {
+          method: 'PUT',
+          headers: ghHeaders(token),
+          body: JSON.stringify(body)
+        }).then(function (res) {
+          if (!res.ok) return ghError(res);
+          return res.json();
+        });
+      });
+    }
     function mkBtn(text, act, ci, wi, disabled, label) {
       var b = document.createElement('button');
       b.type = 'button';
@@ -4485,8 +4662,164 @@
         tagsText = restParas[restParas.length - 1].html;
         restParas = restParas.slice(0, -1);
       }
+      // The whole post in one box: excerpt + rest + hashtags line,
+      // with <br /> shown as plain line breaks for easy editing.
+      var copyText = parasToText((w.excerpt || []).concat(restParas)).replace(/<br\s*\/?>/gi, '\n');
+      if (tagsText) {
+        copyText = (copyText ? copyText + '\n\n' : '') + tagsText.replace(/<br\s*\/?>/gi, '\n');
+      }
+
+      /* ---------- Image — upload box ---------- */
+      var up = document.createElement('div');
+      up.className = 'aw-upload';
+      var upLabel = document.createElement('span');
+      upLabel.className = 'aw-upload-label';
+      upLabel.textContent = 'Image';
+      up.appendChild(upLabel);
+      var upMain = document.createElement('div');
+      upMain.className = 'aw-upload-main';
+      var upThumb = document.createElement('img');
+      upThumb.className = 'aw-upload-thumb';
+      upThumb.alt = '';
+      if (w.imageFile) { upThumb.src = 'assets/' + w.imageFile; } else { upThumb.hidden = true; }
+      var upInfo = document.createElement('div');
+      upInfo.className = 'aw-upload-info';
+      if (w.imageFile) {
+        var fnStrong = document.createElement('strong');
+        fnStrong.textContent = w.imageFile;
+        upInfo.appendChild(fnStrong);
+        if (w.imageWidth > 0 && w.imageHeight > 0) {
+          upInfo.appendChild(document.createElement('br'));
+          upInfo.appendChild(document.createTextNode(w.imageWidth + ' \u00d7 ' + w.imageHeight + ' px'));
+        }
+      } else {
+        upInfo.textContent = 'No image yet — upload one from your phone.';
+      }
+      upMain.appendChild(upThumb);
+      upMain.appendChild(upInfo);
+      up.appendChild(upMain);
+      var pick = document.createElement('label');
+      pick.className = 'aw-pick';
+      var fileInput = document.createElement('input');
+      fileInput.type = 'file';
+      fileInput.accept = 'image/*';
+      fileInput.className = 'aw-file-input';
+      var pickText = document.createElement('span');
+      pick.appendChild(fileInput);
+      pick.appendChild(pickText);
+      up.appendChild(pick);
+      var upStatus = document.createElement('p');
+      upStatus.className = 'aw-upload-status';
+      upStatus.hidden = true;
+      up.appendChild(upStatus);
+      if (!store.get(TOKEN_KEY)) {
+        var tokenNote = document.createElement('p');
+        tokenNote.className = 'aw-upload-note';
+        tokenNote.textContent = 'Uploading needs your GitHub token — save it in the GitHub token section above first, then come back here.';
+        up.appendChild(tokenNote);
+      }
+      form.appendChild(up);
+      // Hidden fields carry the image data into Apply — the file
+      // name and size are filled by the upload, never typed by hand.
+      function hiddenField(name, value) {
+        var i = document.createElement('input');
+        i.type = 'hidden';
+        i.value = value;
+        i.setAttribute('data-f', name);
+        return i;
+      }
+      var imgFileIn = hiddenField('imageFile', w.imageFile || '');
+      var imgWIn = hiddenField('imageWidth', w.imageWidth || '');
+      var imgHIn = hiddenField('imageHeight', w.imageHeight || '');
+      form.appendChild(imgFileIn);
+      form.appendChild(imgWIn);
+      form.appendChild(imgHIn);
+      function refreshPick() {
+        if (!store.get(TOKEN_KEY)) pickText.textContent = 'Upload image — token needed first';
+        else pickText.textContent = imgFileIn.value ? 'Replace image' : 'Upload image';
+      }
+      refreshPick();
+      function setUpStatus(kind, text) {
+        upStatus.hidden = false;
+        upStatus.className = 'aw-upload-status ' + kind;
+        upStatus.textContent = text;
+      }
+      fileInput.addEventListener('change', function () {
+        var file = fileInput.files && fileInput.files[0];
+        fileInput.value = '';
+        if (!file) return;
+        var token = store.get(TOKEN_KEY);
+        if (!token) {
+          setUpStatus('err', 'A GitHub token is needed to upload. Save your token in the GitHub token section above, then try again — nothing was uploaded.');
+          var card = document.getElementById('adminTokenCard');
+          if (card) card.scrollIntoView({ block: 'start' });
+          return;
+        }
+        pick.classList.add('is-busy');
+        pickText.textContent = 'Uploading\u2026';
+        fileInput.disabled = true;
+        setUpStatus('info', 'Uploading ' + file.name + ' to the site\u2019s assets folder\u2026');
+        prepareImage(file).then(function (prep) {
+          return ghUploadImage(token, prep.fileName, prep.b64).then(function () { return prep; });
+        }).then(function (prep) {
+          imgFileIn.value = prep.fileName;
+          imgWIn.value = prep.width;
+          imgHIn.value = prep.height;
+          upThumb.src = prep.previewUrl;
+          upThumb.hidden = false;
+          upInfo.innerHTML = '';
+          var s = document.createElement('strong');
+          s.textContent = prep.fileName;
+          upInfo.appendChild(s);
+          upInfo.appendChild(document.createElement('br'));
+          upInfo.appendChild(document.createTextNode(prep.width + ' \u00d7 ' + prep.height + ' px'));
+          var altIn = form.querySelector('[data-f="imageAlt"]');
+          var titleIn = form.querySelector('[data-f="title"]');
+          if (altIn && !altIn.value.trim() && titleIn && titleIn.value.trim()) altIn.value = titleIn.value.trim();
+          setUpStatus('ok', 'Image uploaded. Press Apply changes below, then Save changes, to put it on the site.');
+          markDirty();
+        }).catch(function (err) {
+          if (err && err.name === 'TypeError') {
+            setUpStatus('err', 'Upload failed — GitHub could not be reached. Check your connection and try again. Nothing was changed.');
+          } else {
+            setUpStatus('err', 'Upload failed — nothing was changed. ' + (err && err.message ? err.message : 'Unknown error.'));
+          }
+        }).then(function () {
+          pick.classList.remove('is-busy');
+          fileInput.disabled = false;
+          refreshPick();
+        });
+      });
+
+      /* ---------- Title ---------- */
       form.appendChild(textField('Title', 'title', w.title || '', 'text', idBase));
-      form.appendChild(textField('Hook — the line under the title', 'hook', w.hook || '', 'text', idBase));
+
+      /* ---------- Post copy — one paste box ---------- */
+      var copyField = areaField('Post copy — paste the whole post', 'copy', copyText, 'tall', idBase);
+      form.appendChild(copyField);
+      var copyArea = copyField.querySelector('textarea');
+      form.appendChild(hint('Paste the whole post here. The first paragraph shows on the card; everything after it opens with Read more. Hashtags at the end are picked up automatically.'));
+      var splitBox = document.createElement('div');
+      splitBox.className = 'aw-split';
+      var exRow = document.createElement('div');
+      exRow.className = 'aw-split-row';
+      var exLab = document.createElement('strong');
+      exLab.textContent = 'Excerpt — on the card';
+      var exTxt = document.createElement('span');
+      exRow.appendChild(exLab);
+      exRow.appendChild(exTxt);
+      var restRow = document.createElement('div');
+      restRow.className = 'aw-split-row';
+      var restLab = document.createElement('strong');
+      restLab.textContent = 'Full copy — behind Read more';
+      var restTxt = document.createElement('span');
+      restRow.appendChild(restLab);
+      restRow.appendChild(restTxt);
+      splitBox.appendChild(exRow);
+      splitBox.appendChild(restRow);
+      form.appendChild(splitBox);
+
+      /* ---------- Category ---------- */
       var catField = document.createElement('div');
       catField.className = 'field';
       var cl = document.createElement('label');
@@ -4505,20 +4838,39 @@
       catField.appendChild(cl);
       catField.appendChild(sel);
       form.appendChild(catField);
-      form.appendChild(textField('Image file name', 'imageFile', w.imageFile || '', 'text', idBase));
-      form.appendChild(hint('The file name only — the image itself must already be in the site\u2019s assets folder (for example ansty.jpg). This panel chooses which file a work uses; it does not upload images.'));
-      form.appendChild(textField('Image alt text', 'imageAlt', w.imageAlt || '', 'text', idBase));
-      var two = document.createElement('div');
-      two.className = 'aw-two';
-      two.appendChild(textField('Image width (px)', 'imageWidth', w.imageWidth || '', 'number', idBase));
-      two.appendChild(textField('Image height (px)', 'imageHeight', w.imageHeight || '', 'number', idBase));
-      form.appendChild(two);
-      form.appendChild(areaField('Excerpt — shown on the card', 'excerpt', parasToText(w.excerpt), '', idBase));
-      form.appendChild(hint('Separate paragraphs with a blank line. The full copy continues from the excerpt automatically — the Read more part below is everything after it.'));
-      form.appendChild(areaField('Full copy — the rest, revealed by Read more', 'rest', parasToText(restParas), 'tall', idBase));
-      form.appendChild(hint('Separate paragraphs with a blank line. For a line break inside one paragraph, use <br /> — the existing copy uses it the same way.'));
-      form.appendChild(areaField('Hashtags line (optional)', 'tags', tagsText, '', idBase));
-      form.appendChild(hint('Shown as the small hashtag line at the very end of the full copy. Leave empty for no hashtag line.'));
+
+      /* ---------- More options ---------- */
+      var more = document.createElement('details');
+      more.className = 'aw-more';
+      var summary = document.createElement('summary');
+      summary.textContent = 'More options';
+      more.appendChild(summary);
+      more.appendChild(textField('Hook — the line under the title', 'hook', w.hook || '', 'text', idBase));
+      more.appendChild(textField('Image alt text', 'imageAlt', w.imageAlt || '', 'text', idBase));
+      var tagsField = areaField('Hashtags line (optional)', 'tags', '', 'short', idBase);
+      more.appendChild(tagsField);
+      more.appendChild(hint('Filled in from the hashtags at the end of the post copy — edit them here if you like. They show as the small hashtag line at the very end of the full copy.'));
+      form.appendChild(more);
+      var tagsArea = tagsField.querySelector('textarea');
+
+      /* ---------- Live split preview + hashtag pickup ---------- */
+      function plainPreview(html) {
+        return String(html || '').replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+      }
+      function clip(s, n) { return s.length > n ? s.slice(0, n) + '\u2026' : s; }
+      function refreshSplit() {
+        var s = splitCopy(copyArea.value);
+        exTxt.textContent = s.paras.length ? clip(plainPreview(s.paras[0].html), 220) : '(nothing yet — paste the post above)';
+        var rest = s.paras.slice(1);
+        restTxt.textContent = rest.length
+          ? clip(rest.map(function (p) { return plainPreview(p.html); }).join('  '), 220) + '  (' + rest.length + (rest.length === 1 ? ' paragraph' : ' paragraphs') + ')'
+          : '(nothing — the whole post will show on the card)';
+        if (document.activeElement !== tagsArea) tagsArea.value = s.tags;
+      }
+      copyArea.addEventListener('input', refreshSplit);
+      refreshSplit();
+
+      /* ---------- Buttons ---------- */
       var btns = document.createElement('div');
       btns.className = 'aw-edit-btns';
       var apply = document.createElement('button');
@@ -4535,6 +4887,7 @@
       form.appendChild(btns);
       return form;
     }
+
     function buildRow(cat, ci, w, wi) {
       var row = document.createElement('div');
       row.className = 'aw-row' + (w.visible ? '' : ' is-hidden-work');
@@ -4667,18 +5020,28 @@
         var c = form.querySelector('[data-f="' + name + '"]');
         return c ? c.value : '';
       }
-      w.title = get('title').trim();
+      var title = get('title').trim();
+      if (!title) {
+        showMsg('err', 'Give the work a title first — the title is the one thing every work needs. The editor is still open below.');
+        var tIn = form.querySelector('[data-f="title"]');
+        if (tIn) { tIn.focus(); tIn.scrollIntoView({ block: 'center' }); }
+        return;
+      }
+      w.title = title;
       w.hook = get('hook').trim();
       w.imageFile = get('imageFile').trim();
-      w.imageAlt = get('imageAlt').trim();
+      w.imageAlt = get('imageAlt').trim() || title;
       w.imageWidth = parseInt(get('imageWidth'), 10) || 0;
       w.imageHeight = parseInt(get('imageHeight'), 10) || 0;
-      var excerpt = textToParas(get('excerpt'));
-      var rest = textToParas(get('rest'));
-      var tags = get('tags').trim();
-      var full = excerpt.concat(rest);
+      // One paste box in, the site's excerpt/fullCopy shape out:
+      // first paragraph is the excerpt, the rest follows it in the
+      // full copy, and the hashtags line (auto-pulled from the end
+      // of the copy, editable in More options) closes the copy.
+      var split = splitCopy(get('copy'));
+      var tags = get('tags').trim().replace(/\s*\n\s*/g, '<br />');
+      var full = split.paras.slice();
       if (tags) full.push({ html: tags, tags: true });
-      w.excerpt = excerpt;
+      w.excerpt = split.paras.slice(0, 1);
       w.fullCopy = full;
       var newCi = parseInt(get('category'), 10);
       state.openSlug = null;
@@ -4695,6 +5058,7 @@
       renderWorksList();
       showMsg('info', 'Changes applied in the panel — press Save changes below to publish them to GitHub.');
     }
+
     listHost.addEventListener('click', function (e) {
       if (!state) return;
       var b = e.target && e.target.closest ? e.target.closest('[data-act]') : null;
@@ -4816,10 +5180,10 @@
             return 'A visible work in ' + cat.name + ' has no title. Give it a title, or hide it, before saving.';
           }
           if (!w.imageFile || !w.imageFile.trim()) {
-            return '"' + w.title + '" (' + cat.name + ') is visible but has no image file name. Add one, or hide the work, before saving.';
+            return '"' + w.title + '" (' + cat.name + ') is visible but has no image. Upload one in its editor, or hide the work, before saving.';
           }
           if (!(w.imageWidth > 0) || !(w.imageHeight > 0)) {
-            return '"' + w.title + '" (' + cat.name + ') is visible but its image width and height are missing — the site needs them so cards lay out without jumping. Add them, or hide the work, before saving.';
+            return '"' + w.title + '" (' + cat.name + ') is visible but its image size is missing — the site needs it so cards lay out without jumping. Upload the image again in its editor so the size fills in by itself, or hide the work, before saving.';
           }
         }
       }
