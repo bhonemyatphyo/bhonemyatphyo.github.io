@@ -104,6 +104,46 @@
           "copyId": "copy-ansty-lantern",
           "visible": true,
           "sortOrder": 2
+        },
+        {
+          "slug": "work-14",
+          "title": "ANSTY Myanmar",
+          "hook": "Aurora Tour — Aung Ye Lin & Shwe Hmone Yati",
+          "excerpt": [
+            {
+              "html": "𝐀𝐍𝐒𝐓𝐘 𝐌𝐘𝐀𝐍𝐌𝐀𝐑 ရဲ့ အခမ်းနားဆုံး ခရီးစဥ် သစ်တစ်ခု စတင်အသက်ဝင်လာခဲ့ပါပြီ။"
+            }
+          ],
+          "fullCopy": [
+            {
+              "html": "ပြည်သူချစ်တဲ့ ထိပ်တန်းသရုပ်ဆောင် ကိုအောင်ရဲလင်း နဲ့ အကယ်ဒမီ မရွှေမှုံရတီ တို့လို ထိပ်တန်းအနုပညာရှင်နှစ်ဦးနဲ့အတူ 𝐀𝐍𝐒𝐓𝐘 𝐌𝐘𝐀𝐍𝐌𝐀𝐑 ရဲ့ အခမ်းနားဆုံး ခရီးသစ်တစ်ခု စတင်အသက်ဝင်လာခဲ့ပါပြီ။"
+            },
+            {
+              "html": "Smart Lifestyle ကို မြတ်နိုးတဲ့ 𝐀𝐍𝐒𝐓𝐘 ချစ်သူတွေနဲ့ မိတ်ဖက်လုပ်ငန်းရှင်ကြီးများအတွက် အကောင်းမွန်ဆုံး အမှတ်တရတွေ၊ စိတ်လှုပ်ရှားဖွယ်ရာ အစီအစဉ်သစ်တွေကို ဒီ \"𝐀𝐍𝐒𝐓𝐘 Aurora Tour\" မှာ အတူတကွ လက်တွဲဖန်တီးသွားမှာ ဖြစ်ပါတယ်။"
+            },
+            {
+              "html": "ကြယ်ပွင့်နှစ်ဦးရဲ့ တက်ကြွတောက်ပတဲ့ စွမ်းအင်တွေနဲ့အတူ နေရာတိုင်းမှာ စိတ်ချယုံကြည်ရတဲ့ ခေတ်မီလူနေမှုပုံစံသစ်တွေကို ယူဆောင်လာမယ့် ဒီခရီးစဉ်ကြီးကို လက်မလွတ်တမ်း စောင့်မျှော်ကြည့်ရှုလိုက်ပါ။"
+            },
+            {
+              "html": "𝐀𝐍𝐒𝐓𝐘 Aurora Tour ရဲ့ စိတ်လှုပ်ရှားဖွယ် လှုပ်ရှားမှုတွေကို အနီးကပ်စောင့်ကြည့်ဖို့ Page ကို အခုပဲ See First လုပ်ထားလိုက်ပါ။"
+            },
+            {
+              "html": "\"စိတ်ချယုံကြည် 𝐀𝐍𝐒𝐓𝐘\""
+            },
+            {
+              "html": "#AungYeLin #ShweHmoneYati #ANSTYMyanmar #စိတ်ချယုံကြည်ANSTY #ANSTYAuroraTour #BrandAmbassador #SmartLifestyle #ANSTYချစ်သူများ",
+              "tags": true
+            }
+          ],
+          "categorySlug": "gadgets",
+          "categoryName": "Gadgets",
+          "imageFile": "ansty-aurora-tour.jpg",
+          "imageAlt": "ANSTY Aurora Tour poster — Aung Ye Lin and Shwe Hmone Yati under the northern lights",
+          "imageWidth": 1208,
+          "imageHeight": 1665,
+          "copyId": "copy-ansty-aurora",
+          "visible": true,
+          "sortOrder": 3
         }
       ]
     },
@@ -592,5 +632,5 @@
       ]
     }
   ],
-  "totalVisible": 13
+  "totalVisible": 14
 }
