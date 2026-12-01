@@ -1804,6 +1804,8 @@
   .pin-unlock:hover{background:#ff7d1f}
   .pin-cancel{min-height:48px;padding:0 1.2rem;cursor:pointer;font-family:var(--sans);font-size:.95rem;font-weight:700;color:var(--ink-2);background:var(--surface-2);border:1px solid var(--line);border-radius:12px}
   .pin-cancel:hover{border-color:var(--gold);color:var(--ink)}
+  .pin-success p{color:var(--ink-2);margin:0 0 1.3rem}
+  .pin-success .pin-unlock{width:100%}
   @media (prefers-reduced-motion: reduce){.pin-card.open{animation:none}}
 
 </style>
@@ -3843,6 +3845,10 @@
         <button type="button" class="pin-cancel" id="pinCancel">Cancel</button>
       </div>
     </form>
+    <div class="pin-success" id="pinSuccess" hidden>
+      <p>Unlocked — open Portfolio Works Admin in the Muse app to add, edit, or hide works.</p>
+      <button type="button" class="pin-unlock" id="pinSuccessClose">Close</button>
+    </div>
   </div>
 </div>
 <script>
@@ -3855,7 +3861,8 @@
     var modal = document.getElementById('pinModal');
     var form = document.getElementById('pinForm');
     var input = document.getElementById('pinInput');
-    if (!brand || !modal || !form || !input) return;
+    var success = document.getElementById('pinSuccess');
+    if (!brand || !modal || !form || !input || !success) return;
     var card = modal.querySelector('.pin-card');
     function openModal(e) {
       if (e) e.preventDefault();
@@ -3870,10 +3877,13 @@
     function closeModal() {
       modal.hidden = true;
       input.value = '';
+      success.hidden = true;
+      form.hidden = false;
     }
     brand.addEventListener('click', openModal);
     document.getElementById('pinClose').addEventListener('click', closeModal);
     document.getElementById('pinCancel').addEventListener('click', closeModal);
+    document.getElementById('pinSuccessClose').addEventListener('click', closeModal);
     modal.addEventListener('click', function (e) {
       if (e.target === modal) closeModal();
     });
@@ -3882,8 +3892,9 @@
     });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      closeModal();
-      window.open('../portfolio-works-admin/', '_blank');
+      form.hidden = true;
+      success.hidden = false;
+      document.getElementById('pinSuccessClose').focus({ preventScroll: true });
     });
   })();
 </script>
