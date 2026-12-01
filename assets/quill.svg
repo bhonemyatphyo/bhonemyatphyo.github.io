@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 300" fill="none" aria-hidden="true">
+  <!--
+    Asset 3 — Golden quill and floating manuscript pages.
+    Hand-authored glowing gold line art for the portrait's
+    bottom-right corner: a vintage feather quill, three loose
+    manuscript sheets and a trail of golden stardust.
+    Palette: #C9A449 / #D4AF37 / #E3C878 on transparent.
+  -->
+  <defs>
+    <linearGradient id="quillSheen" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#C9A449"/>
+      <stop offset=".55" stop-color="#E3C878"/>
+      <stop offset="1" stop-color="#D4AF37"/>
+    </linearGradient>
+  </defs>
+
+  <!-- floating manuscript pages -->
+  <g stroke="#E3C878" stroke-width="2">
+    <g transform="rotate(-13 272 84)">
+      <rect x="238" y="42" width="68" height="86" rx="5" fill="#F7F1DE" fill-opacity=".05"/>
+      <path d="M250 62h44M250 76h44M250 90h32M250 104h38" stroke-width="1.6" opacity=".75"/>
+    </g>
+    <g transform="rotate(11 210 40)">
+      <rect x="184" y="10" width="52" height="66" rx="4" fill="#F7F1DE" fill-opacity=".05"/>
+      <path d="M195 27h30M195 39h30M195 51h20" stroke-width="1.4" opacity=".75"/>
+    </g>
+    <g transform="rotate(-26 292 168)">
+      <rect x="268" y="140" width="48" height="60" rx="4" fill="#F7F1DE" fill-opacity=".05"/>
+      <path d="M278 156h28M278 168h28M278 180h18" stroke-width="1.4" opacity=".75"/>
+    </g>
+  </g>
+
+  <!-- the feather -->
+  <path d="M252 18 C206 22 158 74 128 140 C108 184 98 226 100 262 C146 226 196 164 228 100 C246 64 254 38 252 18 Z"
+        fill="url(#quillSheen)" fill-opacity=".14" stroke="#D4AF37" stroke-width="2.6" stroke-linejoin="round"/>
+  <!-- barbs -->
+  <g stroke="#E3C878" stroke-width="1.7" opacity=".85" stroke-linecap="round">
+    <path d="M238 44 C214 62 192 84 172 110"/>
+    <path d="M226 74 C198 94 172 122 150 154"/>
+    <path d="M208 112 C182 136 156 168 134 204"/>
+    <path d="M186 152 C162 178 138 210 118 240"/>
+    <path d="M244 52 C222 58 198 70 176 88"/>
+    <path d="M232 88 C206 98 180 116 158 140"/>
+    <path d="M214 128 C188 142 162 164 142 192"/>
+  </g>
+  <!-- shaft, flowing down to the nib -->
+  <path d="M252 18 C214 74 158 168 104 258" stroke="#D4AF37" stroke-width="3.4" stroke-linecap="round"/>
+  <!-- nib -->
+  <path d="M104 258 l-13 24 24 -9 c-4 -3 -8 -8 -11 -15 Z" fill="#D4AF37"/>
+  <circle cx="103" cy="261" r="2.2" fill="#091122"/>
+  <!-- a fresh ink stroke under the nib -->
+  <path d="M66 288 C96 280 128 282 158 290" stroke="#E3C878" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>
+
+  <!-- golden stardust trailing upward -->
+  <g fill="#D4AF37">
+    <circle cx="86" cy="238" r="2.6"/><circle cx="70" cy="208" r="2"/>
+    <circle cx="96" cy="182" r="1.8"/><circle cx="76" cy="150" r="2.4"/>
+    <circle cx="104" cy="118" r="1.7"/><circle cx="286" cy="226" r="2.2"/>
+    <circle cx="306" cy="248" r="1.8"/><circle cx="262" cy="256" r="1.6"/>
+  </g>
+  <g fill="#E3C878">
+    <path d="M58 176c.9 5 2.3 6.4 7.3 7.3-5 .9-6.4 2.3-7.3 7.3-.9-5-2.3-6.4-7.3-7.3 5-.9 6.4-2.3 7.3-7.3Z"/>
+    <path d="M298 262c.8 4.2 2 5.4 6.2 6.2-4.2.8-5.4 2-6.2 6.2-.8-4.2-2-5.4-6.2-6.2 4.2-.8 5.4-2 6.2-6.2Z"/>
+    <path d="M146 66c.7 3.6 1.7 4.6 5.3 5.3-3.6.7-4.6 1.7-5.3 5.3-.7-3.6-1.7-4.6-5.3-5.3 3.6-.7 4.6-1.7 5.3-5.3Z"/>
+  </g>
+</svg>
