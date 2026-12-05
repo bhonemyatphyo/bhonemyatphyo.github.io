@@ -354,6 +354,49 @@
           "copyId": "copy-cafeamazon",
           "visible": true,
           "sortOrder": 4
+        },
+        {
+          "slug": "work-17",
+          "title": "Aurelune",
+          "hook": "Where Time Is Honored, Mastery Begins",
+          "excerpt": [
+            {
+              "html": "\"Lune,\" meaning moon, evokes calmness, softness, and grace. But for the craftsmen at Aurelune, the moonlight is also a call to action."
+            }
+          ],
+          "fullCopy": [
+            {
+              "html": "\"Lune,\" meaning moon, evokes calmness, softness, and grace. But for the craftsmen at Aurelune, the moonlight is also a call to action."
+            },
+            {
+              "html": "In the stillness of the night, when the world quiets down, the true work begins. \"လသာတုန်း၊ ဗိုင်းငင်\" is a beautiful reminder that our most precious resource is time, and excellence requires us to use it wisely."
+            },
+            {
+              "html": "Great coffee does not happen by chance. It requires an uncompromising dedication to detail. Our founder built Aurelune on the belief that Myanmar coffee should be recognized as a refined luxury experience and a globally representative cultural product. To achieve this, every single day is an opportunity to refine our craft."
+            },
+            {
+              "html": "Whether it is preserving the gentle aroma, balanced body and smooth finish of our beans, or ensuring our small batch craftsmanship yields the highest quality, we do not compromise. We embrace the continuous effort of perfecting our craft because we believe that you deserve more than just a morning routine. You deserve a meaningful luxury experience."
+            },
+            {
+              "html": "This is not just coffee. This is hidden treasure, awakened."
+            },
+            {
+              "html": "Pour yourself a cup of quiet perfection. Explore the Aurelune experience today."
+            },
+            {
+              "html": "#Aurelune #TheArtOfCoffee #MoonlightElegance #QuietPrestige #MyanmarSpecialtyCoffee #CoffeeCulture",
+              "tags": true
+            }
+          ],
+          "categorySlug": "food-drink",
+          "categoryName": "Food & Drink",
+          "imageFile": "aurelune.jpg",
+          "imageAlt": "Aurelune post written by Bhone Myat Phyo",
+          "imageWidth": 1214,
+          "imageHeight": 2048,
+          "copyId": "copy-aurelune",
+          "visible": true,
+          "sortOrder": 5
         }
       ]
     },
@@ -703,5 +746,5 @@
       ]
     }
   ],
-  "totalVisible": 16
+  "totalVisible": 17
 }
