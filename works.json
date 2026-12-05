@@ -226,136 +226,6 @@
       "placeholderSlots": 2,
       "works": [
         {
-          "slug": "work-03",
-          "title": "Sein Premium",
-          "hook": "Happy Family Snack Time with Sein Premium…",
-          "excerpt": [
-            {
-              "html": "Happy Family Snack Time with Sein Premium..."
-            },
-            {
-              "html": "မေမေတစ်ယောက်‌အနေနဲ့ ကလေးတွေရဲ့ အကြိုက်ဆုံး မုန့်လေးတွေကို လုပ်ကျွေးတဲ့အခါ Sein Premium လေးသာ ရှိနေရင် အရာအားလုံးက ပိုပြီး ပြည့်စုံသွားတာပါပဲ။"
-            }
-          ],
-          "fullCopy": [
-            {
-              "html": "Happy Family Snack Time with Sein Premium..."
-            },
-            {
-              "html": "မေမေတစ်ယောက်‌အနေနဲ့ ကလေးတွေရဲ့ အကြိုက်ဆုံး မုန့်လေးတွေကို လုပ်ကျွေးတဲ့အခါ Sein Premium လေးသာ ရှိနေရင် အရာအားလုံးက ပိုပြီး ပြည့်စုံသွားတာပါပဲ။"
-            },
-            {
-              "html": "#Sein #SeinPremium #စိန်ငရုတ်ဆီ #ChilliSauce",
-              "tags": true
-            }
-          ],
-          "categorySlug": "food-drink",
-          "categoryName": "Food & Drink",
-          "imageFile": "sein-premium.jpg",
-          "imageAlt": "Sein Premium social media post written by Bhone Myat Phyo",
-          "imageWidth": 1280,
-          "imageHeight": 2305,
-          "copyId": "copy-seinpremium",
-          "visible": true,
-          "sortOrder": 1
-        },
-        {
-          "slug": "work-04",
-          "title": "Shwe Traditional Sauce",
-          "hook": "An engagement post that asks the audience to choose",
-          "excerpt": [
-            {
-              "html": "အစားအစာတွေကို ရွှေငရုတ်ဆီနဲ့ တွဲမြင်လိုက်တာနဲ့... သင်က Original အရသာအတိုင်း ကြိုက်တတ်တဲ့သူလား ဒါမှမဟုတ် ကိုယ့်စိတ်ကြိုက် နှစ်သက်ရာ တစ်ခုခုနဲ့ ရောစပ်ပြီး အရသာပြန်ပြင်တတ်တဲ့သူလား..."
-            }
-          ],
-          "fullCopy": [
-            {
-              "html": "အစားအစာတွေကို ရွှေငရုတ်ဆီနဲ့ တွဲမြင်လိုက်တာနဲ့... သင်က Original အရသာအတိုင်း ကြိုက်တတ်တဲ့သူလား ဒါမှမဟုတ် ကိုယ့်စိတ်ကြိုက် နှစ်သက်ရာ တစ်ခုခုနဲ့ ရောစပ်ပြီး အရသာပြန်ပြင်တတ်တဲ့သူလား..."
-            },
-            {
-              "html": "❤️ ရွှေငရုတ်ဆီရဲ့ ရိုးရာအရသာစစ်စစ်ကို ဘာမှထပ်မရောဘဲ အသင့်တို့စားရတာကို အနှစ်သက်ဆုံးသူများအတွက် (Love Reaction) လေး ပေးခဲ့ပါ။"
-            },
-            {
-              "html": "#Shwe #ရွှေငရုတ်ဆီ #TraditionalSauce #ChilliSauce",
-              "tags": true
-            }
-          ],
-          "categorySlug": "food-drink",
-          "categoryName": "Food & Drink",
-          "imageFile": "shwe-sauce.jpg",
-          "imageAlt": "Shwe Traditional Sauce engagement post written by Bhone Myat Phyo",
-          "imageWidth": 1280,
-          "imageHeight": 2291,
-          "copyId": "copy-shwesauce",
-          "visible": true,
-          "sortOrder": 2
-        },
-        {
-          "slug": "work-05",
-          "title": "Nagar Pyan Tea",
-          "hook": "Mohinga mornings, finished with milk tea",
-          "excerpt": [
-            {
-              "html": "မနက်စာဆိုရင် မုန့်ဟင်းခါးမှ ကြိုက်တဲ့သူတွေအတွက် မပါမဖြစ်ကတော့ အချိုတည်းစရာ လက်ဖက်ရည် တစ်ခွက်ပါပဲ။"
-            }
-          ],
-          "fullCopy": [
-            {
-              "html": "မနက်စာဆိုရင် မုန့်ဟင်းခါးမှ ကြိုက်တဲ့သူတွေအတွက် မပါမဖြစ်ကတော့ အချိုတည်းစရာ လက်ဖက်ရည် တစ်ခွက်ပါပဲ။"
-            },
-            {
-              "html": "အငွေ့တထောင်းထောင်းနဲ့ မုန့်ဟင်းခါးလေး စားပြီးချိန်မှာ ခံတွင်းရှင်းသွားအောင် နဂါးပျံ Milk Tea လေး တစ်ခွက် ဖျော်သောက်ကြည့်လိုက်ပါ။"
-            },
-            {
-              "html": "#NagarPyan #MilkTea #နဂါးပျံ",
-              "tags": true
-            }
-          ],
-          "categorySlug": "food-drink",
-          "categoryName": "Food & Drink",
-          "imageFile": "nagar-pyan.jpg",
-          "imageAlt": "Nagar Pyan Milk Tea post written by Bhone Myat Phyo",
-          "imageWidth": 1280,
-          "imageHeight": 2172,
-          "copyId": "copy-nagarpyan",
-          "visible": true,
-          "sortOrder": 3
-        },
-        {
-          "slug": "work-06",
-          "title": "Café Amazon Myanmar",
-          "hook": "“Your All-Day Energy Boost.”",
-          "excerpt": [
-            {
-              "html": "\"Your All-Day Energy Boost.\""
-            },
-            {
-              "html": "မွှေးပျံ့တဲ့ ကော်ဖီရနံ့လေးနဲ့အတူ တစ်နေ့တာကို အကောင်းဆုံး စတင်နိုင်ဖို့ Zon Zon တို့ရဲ့ Amazon Series လေးတွေရှိတယ်နော်...🦜🌿"
-            }
-          ],
-          "fullCopy": [
-            {
-              "html": "\"Your All-Day Energy Boost.\""
-            },
-            {
-              "html": "မွှေးပျံ့တဲ့ ကော်ဖီရနံ့လေးနဲ့အတူ တစ်နေ့တာကို အကောင်းဆုံး စတင်နိုင်ဖို့ Zon Zon တို့ရဲ့ Amazon Series လေးတွေရှိတယ်နော်...🦜🌿"
-            },
-            {
-              "html": "#TasteOfNature #CafèAmazonMyanmar #AmazonSeries",
-              "tags": true
-            }
-          ],
-          "categorySlug": "food-drink",
-          "categoryName": "Food & Drink",
-          "imageFile": "cafe-amazon.jpg",
-          "imageAlt": "Café Amazon Myanmar post written by Bhone Myat Phyo",
-          "imageWidth": 1280,
-          "imageHeight": 2241,
-          "copyId": "copy-cafeamazon",
-          "visible": true,
-          "sortOrder": 4
-        },
-        {
           "slug": "work-17",
           "title": "Aurelune",
           "hook": "Where Time Is Honored, Mastery Begins",
@@ -395,6 +265,136 @@
           "imageWidth": 1214,
           "imageHeight": 2048,
           "copyId": "copy-aurelune",
+          "visible": true,
+          "sortOrder": 1
+        },
+        {
+          "slug": "work-06",
+          "title": "Café Amazon Myanmar",
+          "hook": "“Your All-Day Energy Boost.”",
+          "excerpt": [
+            {
+              "html": "\"Your All-Day Energy Boost.\""
+            },
+            {
+              "html": "မွှေးပျံ့တဲ့ ကော်ဖီရနံ့လေးနဲ့အတူ တစ်နေ့တာကို အကောင်းဆုံး စတင်နိုင်ဖို့ Zon Zon တို့ရဲ့ Amazon Series လေးတွေရှိတယ်နော်...🦜🌿"
+            }
+          ],
+          "fullCopy": [
+            {
+              "html": "\"Your All-Day Energy Boost.\""
+            },
+            {
+              "html": "မွှေးပျံ့တဲ့ ကော်ဖီရနံ့လေးနဲ့အတူ တစ်နေ့တာကို အကောင်းဆုံး စတင်နိုင်ဖို့ Zon Zon တို့ရဲ့ Amazon Series လေးတွေရှိတယ်နော်...🦜🌿"
+            },
+            {
+              "html": "#TasteOfNature #CafèAmazonMyanmar #AmazonSeries",
+              "tags": true
+            }
+          ],
+          "categorySlug": "food-drink",
+          "categoryName": "Food & Drink",
+          "imageFile": "cafe-amazon.jpg",
+          "imageAlt": "Café Amazon Myanmar post written by Bhone Myat Phyo",
+          "imageWidth": 1280,
+          "imageHeight": 2241,
+          "copyId": "copy-cafeamazon",
+          "visible": true,
+          "sortOrder": 2
+        },
+        {
+          "slug": "work-05",
+          "title": "Nagar Pyan Tea",
+          "hook": "Mohinga mornings, finished with milk tea",
+          "excerpt": [
+            {
+              "html": "မနက်စာဆိုရင် မုန့်ဟင်းခါးမှ ကြိုက်တဲ့သူတွေအတွက် မပါမဖြစ်ကတော့ အချိုတည်းစရာ လက်ဖက်ရည် တစ်ခွက်ပါပဲ။"
+            }
+          ],
+          "fullCopy": [
+            {
+              "html": "မနက်စာဆိုရင် မုန့်ဟင်းခါးမှ ကြိုက်တဲ့သူတွေအတွက် မပါမဖြစ်ကတော့ အချိုတည်းစရာ လက်ဖက်ရည် တစ်ခွက်ပါပဲ။"
+            },
+            {
+              "html": "အငွေ့တထောင်းထောင်းနဲ့ မုန့်ဟင်းခါးလေး စားပြီးချိန်မှာ ခံတွင်းရှင်းသွားအောင် နဂါးပျံ Milk Tea လေး တစ်ခွက် ဖျော်သောက်ကြည့်လိုက်ပါ။"
+            },
+            {
+              "html": "#NagarPyan #MilkTea #နဂါးပျံ",
+              "tags": true
+            }
+          ],
+          "categorySlug": "food-drink",
+          "categoryName": "Food & Drink",
+          "imageFile": "nagar-pyan.jpg",
+          "imageAlt": "Nagar Pyan Milk Tea post written by Bhone Myat Phyo",
+          "imageWidth": 1280,
+          "imageHeight": 2172,
+          "copyId": "copy-nagarpyan",
+          "visible": true,
+          "sortOrder": 3
+        },
+        {
+          "slug": "work-03",
+          "title": "Sein Premium",
+          "hook": "Happy Family Snack Time with Sein Premium…",
+          "excerpt": [
+            {
+              "html": "Happy Family Snack Time with Sein Premium..."
+            },
+            {
+              "html": "မေမေတစ်ယောက်‌အနေနဲ့ ကလေးတွေရဲ့ အကြိုက်ဆုံး မုန့်လေးတွေကို လုပ်ကျွေးတဲ့အခါ Sein Premium လေးသာ ရှိနေရင် အရာအားလုံးက ပိုပြီး ပြည့်စုံသွားတာပါပဲ။"
+            }
+          ],
+          "fullCopy": [
+            {
+              "html": "Happy Family Snack Time with Sein Premium..."
+            },
+            {
+              "html": "မေမေတစ်ယောက်‌အနေနဲ့ ကလေးတွေရဲ့ အကြိုက်ဆုံး မုန့်လေးတွေကို လုပ်ကျွေးတဲ့အခါ Sein Premium လေးသာ ရှိနေရင် အရာအားလုံးက ပိုပြီး ပြည့်စုံသွားတာပါပဲ။"
+            },
+            {
+              "html": "#Sein #SeinPremium #စိန်ငရုတ်ဆီ #ChilliSauce",
+              "tags": true
+            }
+          ],
+          "categorySlug": "food-drink",
+          "categoryName": "Food & Drink",
+          "imageFile": "sein-premium.jpg",
+          "imageAlt": "Sein Premium social media post written by Bhone Myat Phyo",
+          "imageWidth": 1280,
+          "imageHeight": 2305,
+          "copyId": "copy-seinpremium",
+          "visible": true,
+          "sortOrder": 4
+        },
+        {
+          "slug": "work-04",
+          "title": "Shwe Traditional Sauce",
+          "hook": "An engagement post that asks the audience to choose",
+          "excerpt": [
+            {
+              "html": "အစားအစာတွေကို ရွှေငရုတ်ဆီနဲ့ တွဲမြင်လိုက်တာနဲ့... သင်က Original အရသာအတိုင်း ကြိုက်တတ်တဲ့သူလား ဒါမှမဟုတ် ကိုယ့်စိတ်ကြိုက် နှစ်သက်ရာ တစ်ခုခုနဲ့ ရောစပ်ပြီး အရသာပြန်ပြင်တတ်တဲ့သူလား..."
+            }
+          ],
+          "fullCopy": [
+            {
+              "html": "အစားအစာတွေကို ရွှေငရုတ်ဆီနဲ့ တွဲမြင်လိုက်တာနဲ့... သင်က Original အရသာအတိုင်း ကြိုက်တတ်တဲ့သူလား ဒါမှမဟုတ် ကိုယ့်စိတ်ကြိုက် နှစ်သက်ရာ တစ်ခုခုနဲ့ ရောစပ်ပြီး အရသာပြန်ပြင်တတ်တဲ့သူလား..."
+            },
+            {
+              "html": "❤️ ရွှေငရုတ်ဆီရဲ့ ရိုးရာအရသာစစ်စစ်ကို ဘာမှထပ်မရောဘဲ အသင့်တို့စားရတာကို အနှစ်သက်ဆုံးသူများအတွက် (Love Reaction) လေး ပေးခဲ့ပါ။"
+            },
+            {
+              "html": "#Shwe #ရွှေငရုတ်ဆီ #TraditionalSauce #ChilliSauce",
+              "tags": true
+            }
+          ],
+          "categorySlug": "food-drink",
+          "categoryName": "Food & Drink",
+          "imageFile": "shwe-sauce.jpg",
+          "imageAlt": "Shwe Traditional Sauce engagement post written by Bhone Myat Phyo",
+          "imageWidth": 1280,
+          "imageHeight": 2291,
+          "copyId": "copy-shwesauce",
           "visible": true,
           "sortOrder": 5
         }
